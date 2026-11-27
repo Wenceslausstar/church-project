@@ -551,6 +551,50 @@ footer p {
   font-size: 0.9rem;
 }
 
+.copyright-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.copyright-track {
+  display: flex;
+  width: max-content;
+  animation: copyright-scroll 18s linear infinite;
+}
+
+.copyright-track span {
+  flex: 0 0 auto;
+  padding-right: 3rem;
+}
+
+@keyframes copyright-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copyright-track {
+    animation: none;
+  }
+
+  .copyright-track span[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .nav-container {
     flex-direction: column;
