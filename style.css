@@ -551,9 +551,10 @@ footer p {
   font-size: 0.9rem;
 }
 
-.copyright-marquee {
+.footer-marquee {
   overflow: hidden;
-  white-space: nowrap;
+  width: calc(100% + 3rem);
+  margin-left: -1.5rem;
 }
 
 .visually-hidden {
@@ -568,29 +569,52 @@ footer p {
   border: 0;
 }
 
-.copyright-track {
+.footer-track {
   display: flex;
   width: max-content;
-  animation: copyright-scroll 18s linear infinite;
+  animation: footer-scroll 30s linear infinite;
 }
 
-.copyright-track span {
+.footer-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: clamp(1.5rem, 4vw, 4rem);
   flex: 0 0 auto;
-  padding-right: 3rem;
+  width: max-content;
+  min-width: 100vw;
+  padding: 0 1.5rem;
+  white-space: nowrap;
 }
 
-@keyframes copyright-scroll {
+.footer-group > * {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+@keyframes footer-scroll {
   to {
     transform: translateX(-50%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copyright-track {
+  .footer-track {
     animation: none;
+    width: 100%;
   }
 
-  .copyright-track span[aria-hidden="true"] {
+  .footer-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    gap: 0.5rem 1rem;
+    padding: 0 1.5rem;
+    white-space: normal;
+  }
+
+  .footer-group[aria-hidden="true"] {
     display: none;
   }
 }
